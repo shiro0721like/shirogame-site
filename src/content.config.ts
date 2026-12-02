@@ -33,6 +33,30 @@ const games = defineCollection({
 });
 
 /**
+ * 程序：站主做的小软件，每款一个 Markdown 文件，文件名即 slug。
+ * 与「游戏」分开：程序不强制绑定下载清单，获取方式由页面自行说明。
+ */
+const programs = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/programs' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      titleEn: z.string().optional(),
+      slug: z.string(),
+      status: z.enum(['released', 'beta', 'prototype', 'paused']),
+      tagline: z.string(),
+      cover: image(),
+      screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      platform: z.array(z.string()),
+      category: z.string(), // 如「学习工具」
+      tech: z.array(z.string()).default([]),
+      firstRelease: dateStr,
+      updated: dateStr,
+      order: z.number().default(99),
+    }),
+});
+
+/**
  * 开发日志：一条一个 Markdown 文件，文件名即锚点 id。
  */
 const changelog = defineCollection({
@@ -46,4 +70,4 @@ const changelog = defineCollection({
   }),
 });
 
-export const collections = { games, changelog };
+export const collections = { games, programs, changelog };

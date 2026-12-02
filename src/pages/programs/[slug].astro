@@ -1,0 +1,102 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import { getPrograms } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const programs = await getPrograms();
+  return programs.map((program) => ({ params: { slug: program.data.slug }, props: { program } }));
+}
+
+const { program } = Astro.props;
+const d = program.data;
+const { Content } = await render(program);
+
+const og = (await getImage({ src: d.cover, format: 'jpg', width: 1200, height: 630 })).src;
+
+const shots = await Promise.all(
+  d.screenshots.map(async (s) => ({
+    alt: s.alt,
+    full: (await getImage({ src: s.src, format: 'webp', width: 1920 })).src,
+  })),
+);
+---
+
+<Base
+  title={`${d.title}${d.titleEn ? ` ${d.titleEn}` : ''}`}
+  description={d.tagline}
+  ogImage={og}
+>
+  <div class="container">
+    <a class="back" href="/programs/">← 返回程序</a>
+
+    <header class="detail-head">
+      <h1>{d.title}</h1>
+      {d.titleEn && <span class="en">{d.titleEn}</span>}
+      <Badge status={d.status} />
+    </header>
+
+    <div class="cover">
+      <Picture
+        src={d.cover}
+        formats={['avif', 'webp']}
+        widths={[640, 1280, 1920]}
+        sizes="(min-width: 1200px) 1056px, 100vw"
+        alt={`${d.title}封面`}
+        priority
+      />
+    </div>
+
+    <div class="detail-grid">
+      <article>
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          shots.length > 0 && (
+            <section class="prose" aria-labelledby="shots-title">
+              <h2 id="shots-title">截图</h2>
+              <p class="sr-only">点缩略图看大图。</p>
+              <div class="shots">
+                {shots.map((s, i) => (
+                  <a class="shot" href={s.full} data-lightbox>
+                    <Picture
+                      src={d.screenshots[i].src}
+                      formats={['avif', 'webp']}
+                      widths={[480, 960]}
+                      sizes="(min-width: 768px) 240px, 50vw"
+                      alt={s.alt}
+                      loading="lazy"
+                    />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </article>
+
+      <aside class="detail-aside">
+        <div class="panel">
+          <h2>获取方式</h2>
+          <p>本软件不提供公开下载。如需使用，请联系创作者。</p>
+          <a class="btn btn--primary btn--block" href="mailto:qishiro69@gmail.com?subject=MathReview">发邮件联系创作者</a>
+          <p class="dl-hint"><a href="/about/">更多联系方式 → 关于页</a></p>
+        </div>
+        <div class="panel">
+          <h2>软件信息</h2>
+          <dl class="meta">
+            <div><dt>类型</dt><dd>{d.category}</dd></div>
+            <div><dt>平台</dt><dd>{d.platform.join(' / ')}</dd></div>
+            {d.tech.length > 0 && <div><dt>技术</dt><dd>{d.tech.join('、')}</dd></div>}
+            <div><dt>首次发布</dt><dd><time datetime={d.firstRelease}>{d.firstRelease}</time></dd></div>
+            <div><dt>最近更新</dt><dd><time datetime={d.updated}>{d.updated}</time></dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

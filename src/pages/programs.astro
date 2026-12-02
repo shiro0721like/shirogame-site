@@ -1,14 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import { getPrograms } from '../lib/content';
+
+const programs = await getPrograms();
 ---
 
-<Base title="程序" description="shirogame.top 上的程序：站主制作的小软件。">
+<Base
+  title="程序"
+  description={`shirogame.top 上由站主制作的小软件（${programs.length} 款）：用途、平台和技术栈。`}
+>
   <div class="container">
     <header class="page-head">
       <h1>程序</h1>
+      <p class="lede">站主制作的小软件，目前 {programs.length} 款。</p>
     </header>
     <section class="section section--tight">
-      <p class="empty">暂时空空如也，请等待下一个天亮。</p>
+      {
+        programs.length > 0 ? (
+          <div class="card-grid">
+            {programs.map((p) => (
+              <ProgramCard program={p} />
+            ))}
+          </div>
+        ) : (
+          <p class="empty">暂时空空如也，请等待下一个天亮。</p>
+        )
+      }
     </section>
   </div>
 </Base>
