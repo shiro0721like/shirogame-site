@@ -17,7 +17,7 @@ const games = defineCollection({
       title: z.string(),
       titleEn: z.string().optional(),
       slug: z.string(),
-      status: z.enum(['released', 'beta', 'prototype', 'paused']),
+      status: z.enum(['released', 'beta', 'prototype', 'paused', 'upcoming']),
       tagline: z.string(), // 一句话，<= 24 字；没想好就写 TODO(文案)
       cover: image(),
       screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
@@ -43,7 +43,7 @@ const programs = defineCollection({
       title: z.string(),
       titleEn: z.string().optional(),
       slug: z.string(),
-      status: z.enum(['released', 'beta', 'prototype', 'paused']),
+      status: z.enum(['released', 'beta', 'prototype', 'paused', 'upcoming']),
       tagline: z.string(),
       cover: image(),
       screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),

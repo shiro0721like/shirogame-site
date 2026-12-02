@@ -13,5 +13,15 @@
         "notes": "首个安装版：固定地址联机 + 内容热更新"
       }
     ]
+  },
+  "pixel-holy-grail": {
+    "name": "像素圣杯战争",
+    "latest": "",
+    "releases": []
+  },
+  "chess-storm": {
+    "name": "棋盘风暴",
+    "latest": "",
+    "releases": []
   }
 }

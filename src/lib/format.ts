@@ -1,12 +1,13 @@
 /** 格式化与标签映射：纯函数，页面和组件共用。 */
 
-export type Status = 'released' | 'beta' | 'prototype' | 'paused';
+export type Status = 'released' | 'beta' | 'prototype' | 'paused' | 'upcoming';
 
 export const STATUS_LABEL: Record<Status, string> = {
   released: '已发布',
   beta: '测试版',
   prototype: '原型',
   paused: '已暂停',
+  upcoming: '即将上线',
 };
 
 const CHANNEL_LABEL: Record<string, string> = {

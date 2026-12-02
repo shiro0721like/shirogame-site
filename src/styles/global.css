@@ -403,6 +403,10 @@ kbd,
   color: #ffd27a;
 }
 
+.badge--upcoming {
+  color: #b9a4ff;
+}
+
 .badge--paused,
 .badge--off {
   color: var(--muted);
