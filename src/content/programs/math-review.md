@@ -5,7 +5,17 @@ slug: math-review
 status: released
 tagline: 纯离线的数学与 C++ 复习 App，无登录、无后端。
 cover: ../../assets/programs/math-review/cover.jpg
-screenshots: []
+screenshots:
+  - src: ../../assets/programs/math-review/01.jpg
+    alt: 首页：问候语、全书搜索与三个学科入口
+  - src: ../../assets/programs/math-review/02.jpg
+    alt: 设置页：用户名与字体大小调节
+  - src: ../../assets/programs/math-review/03.jpg
+    alt: 知识点页：程序概念讲解
+  - src: ../../assets/programs/math-review/04.jpg
+    alt: 习题页：温度转换练习与测试数据
+  - src: ../../assets/programs/math-review/05.jpg
+    alt: AI 答疑页：接入自备 API 或转到网页 AI
 platform: [Android 8.0+]
 category: 学习工具
 tech: [Kotlin, Jetpack Compose]
