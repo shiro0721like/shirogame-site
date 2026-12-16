@@ -1,8 +1,17 @@
 {
   "dorm-blitz": {
     "name": "宿舍火并",
-    "latest": "0.1.0",
+    "latest": "0.4.0",
     "releases": [
+      {
+        "version": "0.4.0",
+        "date": "2026-12-16",
+        "channel": "stable",
+        "size": 125039211,
+        "sha256": "40fff7c11991287420f5af2f2bd353220ff6b7a1ae7e5c56bd1a86eab88b8f8a",
+        "url": "https://github.com/shiro0721like/dorm-blitz-releases/releases/download/v0.4.0/dorm-blitz-Setup-0.4.0.exe",
+        "notes": "新增 2v2 / 3v3 红蓝组队战，保留 2–8 人个人混战。Windows x64 安装包。"
+      },
       {
         "version": "0.1.0",
         "date": "2026-11-26",
