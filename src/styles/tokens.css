@@ -1,20 +1,27 @@
-/* 品牌真值：来自游戏本体 src/styles.css，不要另起一套 */
+/* 浮想：暖色流光、奶油白纸面、墨梅文字。 */
 :root {
-  --accent: #8dff6e; /* 主色：荧光绿，只用于标题/徽章/短标签 */
-  --accent2: #4dd4ff; /* 副色：青蓝 */
-  --warn: #ff5964; /* 强调/警示：珊瑚红 */
-  --ink: #eaf2ff; /* 主文字 */
-  --ink-2: #cdd9e9; /* 正文（深底对比度 >= 4.5:1） */
-  --muted: #a6bacf; /* 次要文字（深底对比度 >= 4.5:1） */
-  --bg-deep: #05080d; /* 背景底色 */
-  --panel: rgba(10, 16, 24, 0.82);
-  --line: rgba(140, 175, 210, 0.22);
-  --line-strong: rgba(140, 175, 210, 0.4);
-
+  color-scheme: light;
+  --accent: #763546;
+  --accent-hover: #5b2636;
+  --accent2: #5c375a;
+  --warn: #903b29;
+  --ink: #291c2e;
+  --ink-2: #48384d;
+  --muted: #675467;
+  --bg-deep: #fcf7ef;
+  --panel: #fffaf3;
+  --panel-muted: #f7eee5;
+  --media-mat: #f2e8df;
+  --line: #e6d6ce;
+  --line-strong: #b497a4;
+  --shadow: 0 12px 32px #502b3710;
+  --brand-ribbon: linear-gradient(100deg, #e9967b, #eed08b 48%, #a1d8bd);
   --font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-display: 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
-
-  --radius: 12px;
-  --nav-h: 60px;
-  --container: 1120px;
+  --radius: 16px;
+  --nav-h: 4.75rem;
+  --container: 80rem;
+  --gutter: clamp(1.2rem, 3vw, 2rem);
+  --card-gap: clamp(1.55rem, 3vw, 2.5rem);
 }

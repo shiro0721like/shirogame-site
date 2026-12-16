@@ -1,13 +1,14 @@
 ---
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
 import Badge from '../components/Badge.astro';
 import GameCard from '../components/GameCard.astro';
 import Todo from '../components/Todo.astro';
 import { getGames, getLogs, isTodo } from '../lib/content';
 import { downloads } from '../lib/downloads';
 import { formatSize } from '../lib/format';
-import { NAV, SITE } from '../data/site';
+import { SITE } from '../data/site';
 import '../styles/fuxiang-home.css';
 
 const games = await getGames();
@@ -24,35 +25,13 @@ const og = featured
 <Base title={SITE.title} description={SITE.description} ogImage={og} immersiveHome>
   <section class="opening" id="top" aria-labelledby="site-name">
     <div class="aurora" aria-hidden="true"><div class="wash warm"></div><div class="wash cool"></div><div class="wash bloom"></div></div>
-    <header class="masthead">
-      <a class="site-signature" href="/" lang="en">{SITE.brandEn}</a>
-      <nav class="cover-nav" aria-label="网站导航">
-        {NAV.map((n) => <a href={n.href}>{({'游戏':'游戏作品','程序':'程序工具','下载':'下载中心','日志':'开发日志','关于':'关于'})[n.label]}</a>)}
-      </nav>
-    </header>
+    <Nav opening />
     <div class="cover-brand">
       <h1 id="site-name">{SITE.name}</h1>
       <p class="tagline">{SITE.tagline}</p>
     </div>
     <a class="cue" href="#games">下滑浏览</a>
-    <button class="cover-motion" type="button" aria-label="暂停背景动效" aria-pressed="false" title="暂停背景动效" hidden>
-      <svg viewBox="0 0 18 18" aria-hidden="true" width="18" height="18"><g class="pause-icon" fill="currentColor"><rect x="5" y="3.5" width="2.5" height="11" rx="1"/><rect x="10.5" y="3.5" width="2.5" height="11" rx="1"/></g><path class="play-icon" fill="currentColor" d="M5.5 3.5l9 5.5-9 5.5z"/></svg>
-    </button>
   </section>
-  <script>
-    const opening = document.querySelector<HTMLElement>('.opening');
-    const motion = opening?.querySelector<HTMLButtonElement>('.cover-motion');
-    if (opening && motion) {
-      motion.hidden = false;
-      motion.addEventListener('click', () => {
-        const paused = opening.classList.toggle('cover-paused');
-        const label = paused ? '继续背景动效' : '暂停背景动效';
-        motion.setAttribute('aria-pressed', String(paused));
-        motion.setAttribute('aria-label', label);
-        motion.title = label;
-      });
-    }
-  </script>
   <div class="home-content">
   <section class="section" id="games">
     <div class="container">

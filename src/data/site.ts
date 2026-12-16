@@ -13,9 +13,9 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { href: '/games/', label: '游戏' },
-  { href: '/programs/', label: '程序' },
-  { href: '/downloads/', label: '下载' },
-  { href: '/changelog/', label: '日志' },
+  { href: '/games/', label: '游戏作品' },
+  { href: '/programs/', label: '程序工具' },
+  { href: '/downloads/', label: '下载中心' },
+  { href: '/changelog/', label: '开发日志' },
   { href: '/about/', label: '关于' },
 ] as const;

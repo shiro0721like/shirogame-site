@@ -1,0 +1,73 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+}
+
+const { slug, title } = Astro.props;
+---
+
+<div class="work-teaser" data-work={slug} aria-hidden="true">
+  <span class="motif"></span>
+  <span class="teaser-title">{title}</span>
+</div>
+
+<style>
+  .work-teaser {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: end start;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    padding: clamp(1rem, 4vw, 3.5rem);
+    background: radial-gradient(ellipse at 8% 5%, var(--glow), transparent 65%),
+      linear-gradient(135deg, var(--field-light), var(--field));
+    color: var(--art-ink);
+    --glow: #fff3d9;
+    --field-light: #f6d4bd;
+    --field: #dda183;
+    --art-ink: #4d2534;
+  }
+  .work-teaser[data-work="chess-storm"] {
+    --glow: #f8eac2;
+    --field-light: #e3e9ca;
+    --field: #8bbbab;
+    --art-ink: #244838;
+  }
+  .work-teaser[data-work="what-to-eat"] {
+    --glow: #fff5d7;
+    --field-light: #fbe5a9;
+    --field: #eab36f;
+    --art-ink: #512d26;
+  }
+  .motif {
+    position: absolute;
+    z-index: -1;
+    width: 61%;
+    aspect-ratio: 1;
+    inset: -26% -3% auto auto;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 12%, currentColor 12.25% 12.5%, transparent 12.75% 15%);
+    opacity: .15;
+    transform: rotate(-15deg);
+  }
+  [data-work="chess-storm"] .motif {
+    border-radius: 12%;
+    opacity: .18;
+    background: conic-gradient(currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0) 0 0 / 26% 26%;
+  }
+  [data-work="pixel-holy-grail"] .motif {
+    border-radius: 20%;
+    transform: rotate(-29deg);
+    background: repeating-linear-gradient(0deg, transparent 0 10%, currentColor 10.2% 10.55%, transparent 10.75% 20%),
+      repeating-linear-gradient(90deg, transparent 0 10%, currentColor 10.2% 10.55%, transparent 10.75% 20%);
+  }
+  .teaser-title {
+    font: 680 clamp(1.45rem, 3.35vw, 2.9rem) / 1.22 var(--font-display);
+    letter-spacing: .045em;
+  }
+</style>

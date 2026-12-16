@@ -44,3 +44,10 @@ export async function getLogs(): Promise<LogEntry[]> {
   const logs = await getCollection('changelog');
   return logs.sort((a, b) => b.data.date.localeCompare(a.data.date) || b.id.localeCompare(a.id));
 }
+
+// Only the original text-only placeholder covers. Use the real art for other entries.
+export const placeholderCovers: ReadonlySet<string> = new Set([
+  'pixel-holy-grail',
+  'chess-storm',
+  'what-to-eat',
+]);

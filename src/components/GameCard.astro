@@ -1,8 +1,9 @@
 ---
 import { Picture } from 'astro:assets';
+import WorkTeaser from './WorkTeaser.astro';
 import Badge from './Badge.astro';
 import Todo from './Todo.astro';
-import { isTodo, type GameEntry } from '../lib/content';
+import { placeholderCovers, isTodo, type GameEntry } from '../lib/content';
 
 interface Props {
   game: GameEntry;
@@ -14,14 +15,18 @@ const d = game.data;
 
 <a class="card" href={`/games/${d.slug}/`}>
   <div class="card-media">
-    <Picture
-      src={d.cover}
-      formats={['avif', 'webp']}
-      widths={[480, 960]}
-      sizes="(min-width: 1400px) 520px, (min-width: 768px) 50vw, 100vw"
-      alt=""
-      loading="lazy"
-    />
+    {placeholderCovers.has(d.slug) ? (
+      <WorkTeaser slug={d.slug} title={d.title} />
+    ) : (
+      <Picture
+        src={d.cover}
+        formats={['avif', 'webp']}
+        widths={[480, 960]}
+        sizes="(min-width: 1400px) 520px, (min-width: 768px) 50vw, 100vw"
+        alt=""
+        loading="lazy"
+      />
+    )}
     <span class="card-badge"><Badge status={d.status} /></span>
   </div>
   <div class="card-body">

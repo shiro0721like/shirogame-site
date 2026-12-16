@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
+import WorkTeaser from './WorkTeaser.astro';
 import Badge from './Badge.astro';
-import type { ProgramEntry } from '../lib/content';
+import { placeholderCovers, type ProgramEntry } from '../lib/content';
 
 interface Props {
   program: ProgramEntry;
@@ -13,14 +14,18 @@ const d = program.data;
 
 <a class="card" href={`/programs/${d.slug}/`}>
   <div class="card-media">
-    <Picture
-      src={d.cover}
-      formats={['avif', 'webp']}
-      widths={[480, 960]}
-      sizes="(min-width: 1400px) 520px, (min-width: 768px) 50vw, 100vw"
-      alt=""
-      loading="lazy"
-    />
+    {placeholderCovers.has(d.slug) ? (
+      <WorkTeaser slug={d.slug} title={d.title} />
+    ) : (
+      <Picture
+        src={d.cover}
+        formats={['avif', 'webp']}
+        widths={[480, 960]}
+        sizes="(min-width: 1400px) 520px, (min-width: 768px) 50vw, 100vw"
+        alt=""
+        loading="lazy"
+      />
+    )}
     <span class="card-badge"><Badge status={d.status} /></span>
   </div>
   <div class="card-body">

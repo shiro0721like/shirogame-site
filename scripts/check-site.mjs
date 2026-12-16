@@ -133,7 +133,6 @@ const browser = await (async () => {
           '--no-first-run',
           '--no-default-browser-check',
           '--disable-extensions',
-          '--hide-scrollbars',
           '--force-device-scale-factor=1',
           `--user-data-dir=${dir}`,
           'about:blank',
@@ -238,7 +237,7 @@ const CHECK = `(() => {
       if (c && c.a > 0) { layers.push(c); if (c.a >= 0.99) break; }
       p = p.parentElement;
     }
-    let base = { r: 5, g: 8, b: 13 };
+    let base = { r: 255, g: 255, b: 255 };
     for (const c of layers.reverse()) base = { r: c.r * c.a + base.r * (1 - c.a), g: c.g * c.a + base.g * (1 - c.a), b: c.b * c.a + base.b * (1 - c.a) };
     return base;
   };

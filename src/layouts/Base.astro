@@ -27,7 +27,7 @@ const ogUrl = new URL(ogSrc, site).href;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class:list={{ "has-opening": immersiveHome }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,13 +51,13 @@ const ogUrl = new URL(ogSrc, site).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#05080d" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#fcf7ef" />
+    <meta name="color-scheme" content="light" />
   </head>
   <body class:list={{ "fuxiang-home": immersiveHome }}>
     <a class="skip" href="#main">跳到正文</a>
     {!immersiveHome && <Nav />}
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

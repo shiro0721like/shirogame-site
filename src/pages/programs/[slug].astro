@@ -2,8 +2,9 @@
 import { Picture, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import WorkTeaser from '../../components/WorkTeaser.astro';
 import Badge from '../../components/Badge.astro';
-import { getPrograms } from '../../lib/content';
+import { placeholderCovers, getPrograms } from '../../lib/content';
 
 export async function getStaticPaths() {
   const programs = await getPrograms();
@@ -39,14 +40,18 @@ const shots = await Promise.all(
     </header>
 
     <div class="cover">
-      <Picture
-        src={d.cover}
-        formats={['avif', 'webp']}
-        widths={[640, 1280, 1920]}
-        sizes="(min-width: 1200px) 1056px, 100vw"
-        alt={`${d.title}封面`}
-        priority
-      />
+      {placeholderCovers.has(d.slug) ? (
+        <WorkTeaser slug={d.slug} title={d.title} />
+      ) : (
+        <Picture
+          src={d.cover}
+          formats={['avif', 'webp']}
+          widths={[640, 1280, 1920]}
+          sizes="(min-width: 1200px) 1056px, 100vw"
+          alt={`${d.title}封面`}
+          priority
+        />
+      )}
     </div>
 
     <div class="detail-grid">
