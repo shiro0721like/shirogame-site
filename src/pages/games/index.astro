@@ -7,12 +7,12 @@ const games = await getGames();
 ---
 
 <Base
-  title="全部作品"
-  description={`shirogame.top 上的全部作品（${games.length} 款）：类型、人数、平台和状态。你可以点击查看介绍与下载方式。`}
+  title="游戏"
+  description={`shirogame.top 上的全部游戏（${games.length} 款）：类型、人数、平台和状态。你可以点击查看介绍与下载方式。`}
 >
   <div class="container">
     <header class="page-head">
-      <h1>全部作品</h1>
+      <h1>游戏</h1>
       <p class="lede">目前 {games.length} 款。</p>
     </header>
     <section class="section section--tight">
@@ -24,7 +24,7 @@ const games = await getGames();
             ))}
           </div>
         ) : (
-          <p class="empty">还没有作品。</p>
+          <p class="empty">还没有游戏。</p>
         )
       }
     </section>

@@ -571,7 +571,7 @@ kbd,
   height: 100%;
 }
 
-/* 首款作品：宽卡，只有 1 款作品时也不空 */
+/* 首款游戏：宽卡，只有 1 款游戏时也不空 */
 .feature {
   display: grid;
   overflow: hidden;
@@ -885,7 +885,7 @@ kbd,
   color: var(--muted);
 }
 
-/* ---------- 作品详情 ---------- */
+/* ---------- 详情页 ---------- */
 .back {
   display: inline-block;
   margin-top: clamp(1.5rem, 4vw, 2.9rem);
@@ -1052,6 +1052,42 @@ kbd,
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+.shots-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.game-shots {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2.5vw, 24px);
+  margin-top: 12px;
+}
+
+@media (min-width: 600px) {
+  .game-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.game-shots .shot {
+  color: var(--ink-2);
+  background: var(--panel);
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.game-shots .shot img {
+  object-fit: contain;
+  background: var(--media-mat);
+}
+
+.shot-caption {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
 }
 
 .lightbox {
@@ -1485,7 +1521,7 @@ kbd,
 
 @media (min-width: 768px) {
   .footer-inner {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 

@@ -6,8 +6,24 @@ status: released
 tagline: 红蓝组队，还是各打各的？喊上室友，开一局再说。
 cover: ../../assets/games/dorm-blitz/cover-v040.png
 screenshots:
+  - src: ../../assets/games/dorm-blitz/court-v040.webp
+    alt: 校园操场的红蓝组队实机画面，顶部显示双方比分
+    caption: 校园操场 · 红蓝对战
+  - src: ../../assets/games/dorm-blitz/menu-v040.webp
+    alt: v0.4.0 漫画风主菜单，右侧可以创建或加入房间
+    caption: 主菜单 · 创建和加入房间
+  - src: ../../assets/games/dorm-blitz/night-v040.webp
+    alt: 暗夜规则下的校园操场，红蓝角色与地形仍可辨认
+    caption: 随机规则 · 暗夜
+  - src: ../../assets/games/dorm-blitz/manga-v040.webp
+    alt: 次元模糊规则下，场景变成黑白漫画网点风格
+    caption: 随机规则 · 次元模糊
+  - src: ../../assets/games/dorm-blitz/result-v040.webp
+    alt: 红方获胜后的组队结算，列出双方比分及个人成绩
+    caption: 红蓝组队 · 对局结算
   - src: ../../assets/games/dorm-blitz/maps-v040.jpg
     alt: v0.4.0 房间设置中列出的十张地图
+    caption: 房间设置 · 十张地图
 platform: [Windows]
 genre: 第一人称射击
 players: 个人混战 2–8 人 / 组队 2v2、3v3

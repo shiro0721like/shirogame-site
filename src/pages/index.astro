@@ -36,8 +36,8 @@ const og = featured
   <section class="section" id="games">
     <div class="container">
       <div class="section-head">
-        <h2>作品</h2>
-        {games.length > 1 && <a href="/games/">全部作品 →</a>}
+        <h2>游戏</h2>
+        {games.length > 1 && <a href="/games/">全部游戏 →</a>}
       </div>
 
       {
@@ -76,13 +76,13 @@ const og = featured
                   </span>
                 )}
               </div>
-              <span class="btn btn--sm">查看作品</span>
+              <span class="btn btn--sm">查看游戏</span>
             </div>
           </a>
         )
       }
 
-      {!featured && <p class="empty">还没有作品。</p>}
+      {!featured && <p class="empty">还没有游戏。</p>}
 
       {rest.length > 0 && <div class="card-grid">{rest.map((g) => <GameCard game={g} />)}</div>}
     </div>
@@ -114,7 +114,7 @@ const og = featured
         </a>
         <a class="entry" href="/downloads/">
           <h3>下载中心</h3>
-          <p>每款作品的最新版、历史版本和校验值。</p>
+          <p>每款游戏的最新版、历史版本和校验值。</p>
           <span class="mono">/downloads</span>
         </a>
         <a class="entry" href="/changelog/">

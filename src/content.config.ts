@@ -8,7 +8,7 @@ const dateStr = z.preprocess(
 );
 
 /**
- * 作品：每款游戏一个 Markdown 文件，文件名即 slug（要和 frontmatter 里的 slug 一致）。
+ * 游戏：每款游戏一个 Markdown 文件，文件名即 slug（要和 frontmatter 里的 slug 一致）。
  */
 const games = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/games' }),
@@ -20,7 +20,7 @@ const games = defineCollection({
       status: z.enum(['released', 'beta', 'prototype', 'paused', 'upcoming']),
       tagline: z.string(), // 一句话，<= 24 字；没想好就写 TODO(文案)
       cover: image(),
-      screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      screenshots: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() })).default([]),
       platform: z.array(z.string()),
       genre: z.string(),
       players: z.string(),
@@ -65,7 +65,7 @@ const changelog = defineCollection({
     date: dateStr,
     title: z.string(),
     summary: z.string(),
-    game: z.string().optional(), // 关联作品的 slug
+    game: z.string().optional(), // 关联游戏的 slug
     tags: z.array(z.string()).default([]),
   }),
 });

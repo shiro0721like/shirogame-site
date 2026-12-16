@@ -31,16 +31,6 @@ const year = new Date().getFullYear();
         {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
       </ul>
     </div>
-    <div>
-      <h2>可以直接玩的</h2>
-      <ul>
-        <li>
-          <a href={SITE.gameServer.url} target="_blank" rel="noopener">
-            {SITE.gameServer.label} ↗
-          </a>
-        </li>
-      </ul>
-    </div>
     <div class="footer-note">
       <span>© {year} shirogame.top</span>
       <span>构建于 <span class="mono">{builtAt}</span>（UTC+8）</span>

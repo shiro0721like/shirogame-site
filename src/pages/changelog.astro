@@ -13,7 +13,7 @@ const posts = await Promise.all(
 
 <Base
   title="开发日志"
-  description="shirogame.top 的开发日志：查看作品与站点的更新内容。"
+  description="shirogame.top 的开发日志：查看游戏、软件与站点的更新内容。"
 >
   <div class="container">
     <header class="page-head">
@@ -33,7 +33,7 @@ const posts = await Promise.all(
               <div class="post-head">
                 <time datetime={post.data.date}>{post.data.date}</time>
                 {game && (
-                  <a href={`/games/${game.data.slug}/`}>关联作品：{game.data.title}</a>
+                  <a href={`/games/${game.data.slug}/`}>关联游戏：{game.data.title}</a>
                 )}
               </div>
               <h2 id={`${post.id}-title`}>{post.data.title}</h2>

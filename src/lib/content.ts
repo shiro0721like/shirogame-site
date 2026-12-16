@@ -9,7 +9,7 @@ export function isTodo(text: string | undefined): boolean {
   return !!text && /^\s*TODO\b/i.test(text);
 }
 
-/** 全部作品，按 order 升序，同 order 按最近更新时间倒序。 */
+/** 全部游戏，按 order 升序，同 order 按最近更新时间倒序。 */
 export async function getGames(): Promise<GameEntry[]> {
   const games = await getCollection('games');
   for (const g of games) {
