@@ -1,5 +1,5 @@
 ---
-import { NAV } from '../data/site';
+import { NAV, SITE } from '../data/site';
 
 const norm = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
 const current = norm(Astro.url.pathname);
@@ -18,7 +18,7 @@ const current = norm(Astro.url.pathname);
         </g>
         <rect x="26" y="26" width="12" height="12" fill="#4dd4ff"></rect>
       </svg>
-      shirogame
+      {SITE.name}
     </a>
     <details class="nav-toggle">
       <summary aria-label="展开菜单"><span class="nav-bars" aria-hidden="true"></span></summary>

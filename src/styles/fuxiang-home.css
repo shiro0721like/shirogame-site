@@ -1,0 +1,29 @@
+body.fuxiang-home{padding-top:0;background:#fcf9f3}
+body.fuxiang-home .opening{--ink:#2d1934;--ink-2:#432e47;--muted:#5b5062;--accent:#552d59;min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:7.5rem 0 7rem;color:var(--ink);background:#f8d9b2}
+body.fuxiang-home .opening a{color:inherit;text-decoration:none}
+body.fuxiang-home .opening a:hover{text-decoration:underline;text-underline-offset:.34em}
+body.fuxiang-home .opening a:focus-visible,body.fuxiang-home .opening button:focus-visible{outline:3px solid #70234f;outline-offset:4px;border-radius:6px}
+.fuxiang-home .aurora{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:linear-gradient(124deg,#ff8d76 0%,#ffcc6b 29%,#fce5b8 46%,#c4f3d8 71%,#7ddac6 100%)}
+.fuxiang-home .wash{position:absolute;inset:-27%;animation:fuxiang-drift 25s ease-in-out infinite alternate}
+.fuxiang-home .warm{background:radial-gradient(ellipse at 18% 27%,#ff542ff0 0%,#fe886a8a 19%,transparent 42%),radial-gradient(ellipse at 65% 14%,#ffcf49ed 0%,#ffdd7aa8 23%,transparent 48%),radial-gradient(ellipse at 28% 81%,#ff7559ef 0%,#ffb48ce0 15%,transparent 43%);--x:-10%;--y:11%;--r:10deg}
+.fuxiang-home .cool{background:radial-gradient(ellipse at 81% 67%,#25c29cd4 0%,#69dfbfa6 26%,transparent 49%),radial-gradient(ellipse at 55% 80%,#d6ed6aab 0%,transparent 40%);--x:-14%;--y:-13%;--r:-13deg;animation-duration:33s;animation-delay:-11s}
+.fuxiang-home .bloom{background:radial-gradient(ellipse at 72% 28%,#f294aad9 0%,#ffc1a49c 15%,transparent 36%),radial-gradient(ellipse at 21% 71%,#eecaff92 0%,transparent 28%);--x:17%;--y:10%;--r:12deg;animation-duration:29s;animation-delay:-7s}
+.fuxiang-home .aurora::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 35% 48%,#fff8ebf2 0%,#fff8ecd1 14%,#fff6e455 44%,transparent 75%),linear-gradient(180deg,#fffbef86 0,transparent 26%)}
+@keyframes fuxiang-drift{from{transform:translate3d(0,0,0) rotate(-4deg) scale(1.02)}to{transform:translate3d(var(--x),var(--y),0) rotate(var(--r)) scale(1.12)}}
+.fuxiang-home .cover-paused .wash{animation-play-state:paused}
+.fuxiang-home .masthead{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(calc(100% - 4rem),76rem);min-height:5.45rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.6rem;border-bottom:1px solid #48233a2e}
+.fuxiang-home .site-signature{font-weight:770;letter-spacing:.07em;display:inline-flex;align-items:center;min-height:44px}
+.fuxiang-home .cover-nav{display:flex;flex-wrap:wrap;gap:clamp(.4rem,1.85vw,1.55rem);justify-content:flex-end;align-items:center}
+.fuxiang-home .cover-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.25rem;font-size:.96rem;font-weight:600;white-space:nowrap}
+.fuxiang-home .cover-brand{width:min(calc(100% - 4rem),76rem);margin-inline:auto;padding-left:clamp(0rem,9vw,8.7rem)}
+.fuxiang-home .cover-brand h1{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;font-weight:650;font-size:clamp(4.25rem,12vw,10rem);line-height:1.06;letter-spacing:.095em;margin:0 0 1.1rem;color:var(--ink)}
+.fuxiang-home .tagline{color:var(--ink-2);font-size:clamp(1.05rem,2vw,1.34rem);font-weight:550;letter-spacing:.15em;margin:0}
+.fuxiang-home .cue{position:absolute;left:max(2rem,calc((100% - 76rem) / 2));bottom:1.35rem;display:inline-flex;align-items:center;min-height:44px;gap:.55rem;font-size:.9rem;letter-spacing:.04em}
+.fuxiang-home .cue::after{content:"";width:.46rem;height:.46rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-.12rem)}
+.fuxiang-home .cover-motion{position:absolute;bottom:1rem;right:1rem;width:44px;height:44px;display:grid;place-items:center;border:1px solid #21182c3b;border-radius:50%;background:#fff9eddf;color:var(--ink);cursor:pointer}
+.fuxiang-home .cover-motion[hidden],.fuxiang-home .cover-motion[aria-pressed=true] .pause-icon,.fuxiang-home .cover-motion[aria-pressed=false] .play-icon{display:none}
+.fuxiang-home .home-content{--ink:#241c2d;--ink-2:#4b3c51;--muted:#645368;--accent:#753344;--accent2:#583355;--panel:#fffaf3;--line:#e2d7ce;--line-strong:#b697ac;--bg-deep:#f9f3e9;background:#fcf9f3;color:var(--ink-2)}
+.fuxiang-home .home-content :is(.feature,.card,.entry,.log-teaser){background:var(--panel)}
+.fuxiang-home .home-content #games{scroll-margin-top:0}
+@media(max-width:640px){body.fuxiang-home .opening{padding:8.4rem 0 6.5rem}.fuxiang-home .masthead{width:calc(100% - 2.4rem);display:block;min-height:0;padding-block:.55rem .5rem}.fuxiang-home .cover-nav{justify-content:flex-start;gap:0 .58rem}.fuxiang-home .cover-nav a{padding:0}.fuxiang-home .cover-brand{width:calc(100% - 2.4rem);padding-left:0}.fuxiang-home .cover-brand h1{font-size:clamp(4.25rem,17vw,7.8rem)}.fuxiang-home .cue{left:1.2rem;bottom:1rem}}
+@media(prefers-reduced-motion:reduce){.fuxiang-home .wash{animation:none}.fuxiang-home .cover-motion{display:none}}

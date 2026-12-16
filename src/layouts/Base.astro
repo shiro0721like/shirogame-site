@@ -13,12 +13,13 @@ interface Props {
   /** og:image，传 getImage() 返回的 src */
   ogImage?: string;
   noindex?: boolean;
+  immersiveHome?: boolean;
 }
 
-const { title, description, ogImage, noindex = false } = Astro.props;
+const { title, description, ogImage, noindex = false, immersiveHome = false } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
-const fullTitle = title === SITE.title ? `${SITE.name} · 个人作品站` : `${title} · ${SITE.name}`;
+const fullTitle = title === SITE.title ? `${SITE.title} · 个人作品站` : `${title} · ${SITE.name}`;
 
 const og = await getImage({ src: ogDefault, format: 'jpg', width: 1200, height: 630 });
 const ogSrc = ogImage ?? og.src;
@@ -53,9 +54,9 @@ const ogUrl = new URL(ogSrc, site).href;
     <meta name="theme-color" content="#05080d" />
     <meta name="color-scheme" content="dark" />
   </head>
-  <body>
+  <body class:list={{ "fuxiang-home": immersiveHome }}>
     <a class="skip" href="#main">跳到正文</a>
-    <Nav />
+    {!immersiveHome && <Nav />}
     <main id="main">
       <slot />
     </main>

@@ -7,75 +7,53 @@ import Todo from '../components/Todo.astro';
 import { getGames, getLogs, isTodo } from '../lib/content';
 import { downloads } from '../lib/downloads';
 import { formatSize } from '../lib/format';
-import { SITE } from '../data/site';
+import { NAV, SITE } from '../data/site';
+import '../styles/fuxiang-home.css';
 
 const games = await getGames();
 const logs = await getLogs();
 const [featured, ...rest] = games;
 const latestLog = logs[0];
-const totalReleases = games.reduce((n, g) => n + (downloads[g.data.downloadId]?.releases.length ?? 0), 0);
-const lastUpdated = games.map((g) => g.data.updated).sort().pop() ?? '—';
 const featuredDl = featured ? downloads[featured.data.downloadId] : undefined;
 const featuredLatest = featuredDl?.releases[0];
-// 首屏用一张游戏内画面，作品墙里再用封面，避免同一张图在一页里出现两次
-const heroShot = featured?.data.screenshots[0];
 const og = featured
   ? (await getImage({ src: featured.data.cover, format: 'jpg', width: 1200, height: 630 })).src
   : undefined;
 ---
 
-<Base title={SITE.title} description={SITE.description} ogImage={og}>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <p class="eyebrow">{SITE.name}.top</p>
-        <h1>游戏</h1>
-        <div class="hero-lede">
-          个人利用 AI 辅助制作的游戏。你可以点击进入查看游戏内容，也可以在本站直接下载体验。
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="#games">看作品</a>
-          <a class="btn" href="/downloads/">下载中心</a>
-        </div>
-        <dl class="hero-stats">
-          <div>
-            <dt class="sr-only">作品数</dt>
-            <dd><b>{games.length}</b><span>款作品</span></dd>
-          </div>
-          <div>
-            <dt class="sr-only">已发布版本数</dt>
-            <dd><b>{totalReleases}</b><span>个已发布版本</span></dd>
-          </div>
-          <div>
-            <dt class="sr-only">最近更新</dt>
-            <dd><b>{lastUpdated}</b><span>最近更新</span></dd>
-          </div>
-        </dl>
-      </div>
-
-      {
-        featured && (
-          <figure class="hero-art brackets">
-            <Picture
-              src={heroShot ? heroShot.src : featured.data.cover}
-              formats={['avif', 'webp']}
-              widths={[640, 1280]}
-              sizes="(min-width: 960px) 52vw, 100vw"
-              alt={heroShot ? heroShot.alt : `${featured.data.title} 游戏画面`}
-              priority
-            />
-            <figcaption>
-              <span>
-                <b>{featured.data.title}</b> · {heroShot ? '游戏画面' : '封面'}
-              </span>
-              {featuredLatest && <span class="mono">v{featuredLatest.version}</span>}
-            </figcaption>
-          </figure>
-        )
-      }
+<Base title={SITE.title} description={SITE.description} ogImage={og} immersiveHome>
+  <section class="opening" id="top" aria-labelledby="site-name">
+    <div class="aurora" aria-hidden="true"><div class="wash warm"></div><div class="wash cool"></div><div class="wash bloom"></div></div>
+    <header class="masthead">
+      <a class="site-signature" href="/" lang="en">{SITE.brandEn}</a>
+      <nav class="cover-nav" aria-label="网站导航">
+        {NAV.map((n) => <a href={n.href}>{({'游戏':'游戏作品','程序':'程序工具','下载':'下载中心','日志':'开发日志','关于':'关于'})[n.label]}</a>)}
+      </nav>
+    </header>
+    <div class="cover-brand">
+      <h1 id="site-name">{SITE.name}</h1>
+      <p class="tagline">{SITE.tagline}</p>
     </div>
+    <a class="cue" href="#games">下滑浏览</a>
+    <button class="cover-motion" type="button" aria-label="暂停背景动效" aria-pressed="false" title="暂停背景动效" hidden>
+      <svg viewBox="0 0 18 18" aria-hidden="true" width="18" height="18"><g class="pause-icon" fill="currentColor"><rect x="5" y="3.5" width="2.5" height="11" rx="1"/><rect x="10.5" y="3.5" width="2.5" height="11" rx="1"/></g><path class="play-icon" fill="currentColor" d="M5.5 3.5l9 5.5-9 5.5z"/></svg>
+    </button>
   </section>
-
+  <script>
+    const opening = document.querySelector<HTMLElement>('.opening');
+    const motion = opening?.querySelector<HTMLButtonElement>('.cover-motion');
+    if (opening && motion) {
+      motion.hidden = false;
+      motion.addEventListener('click', () => {
+        const paused = opening.classList.toggle('cover-paused');
+        const label = paused ? '继续背景动效' : '暂停背景动效';
+        motion.setAttribute('aria-pressed', String(paused));
+        motion.setAttribute('aria-label', label);
+        motion.title = label;
+      });
+    }
+  </script>
+  <div class="home-content">
   <section class="section" id="games">
     <div class="container">
       <div class="section-head">
@@ -115,7 +93,7 @@ const og = featured
                 <span>{featured.data.platform.join(' / ')}</span>
                 {featuredLatest && (
                   <span>
-                    最新 <span class="mono">v{featuredLatest.version}</span> · {formatSize(featuredLatest.size)}
+                    已公开下载 <span class="mono">v{featuredLatest.version}</span> · {formatSize(featuredLatest.size)}
                   </span>
                 )}
               </div>
@@ -150,6 +128,11 @@ const og = featured
       }
 
       <div class="entries section-gap">
+        <a class="entry" href="/programs/">
+          <h3>程序工具</h3>
+          <p>查看站里的软件与小工具。</p>
+          <span class="mono">/programs</span>
+        </a>
         <a class="entry" href="/downloads/">
           <h3>下载中心</h3>
           <p>每款作品的最新版、历史版本和校验值。</p>
@@ -168,4 +151,5 @@ const og = featured
       </div>
     </div>
   </section>
+  </div>
 </Base>

@@ -18,6 +18,7 @@ const d = game.data;
 const { Content } = await render(game);
 const dl = getDownloads(d.downloadId);
 const latest = dl?.releases[0];
+const isHistoricalDormDownload = d.slug === 'dorm-blitz' && latest?.version === '0.1.0';
 
 const og = (await getImage({ src: d.cover, format: 'jpg', width: 1200, height: 630 })).src;
 const description = isTodo(d.tagline)
@@ -61,7 +62,7 @@ const shots = await Promise.all(
       latest?.url && (
         <div class="mobile-dl">
           <a class="btn btn--primary btn--block" href={latest.url} rel="nofollow">
-            下载{fileKind(latest.url)} · v{latest.version} · {formatSize(latest.size)}
+            {isHistoricalDormDownload ? '下载公开旧版' : '下载' + fileKind(latest.url)} · v{latest.version} · {formatSize(latest.size)}
           </a>
           <p>提示：首次运行若提示“未知发布者”，点“更多信息 → 仍要运行”。</p>
         </div>
@@ -99,7 +100,7 @@ const shots = await Promise.all(
       </article>
 
       <aside class="detail-aside">
-        <DownloadPanel dl={dl} slug={d.slug} title="下载最新版" />
+        <DownloadPanel dl={dl} slug={d.slug} title={isHistoricalDormDownload ? '公开下载（旧版）' : '下载最新版'} />
         <div class="panel">
           <h2>作品信息</h2>
           <dl class="meta">
